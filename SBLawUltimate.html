@@ -1,0 +1,794 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang=en>
+<head>
+    <meta charset=UTF-8>
+    <meta name=viewport content="width=device-width, initial-scale=1.0">
+    <title>Stellar Architect Pro</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161f32;
+            --accent-color: #3b82f6;
+            --calc-btn-color: #10b981;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #2d3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            color: var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-calc {
+            background: var(--calc-btn-color);
+        }
+
+        .btn-calc:active {
+            background: #059669;
+        }
+
+        .btn-journal {
+            background: var(--accent-color);
+        }
+
+        .btn-journal:active {
+            background: #2563eb;
+        }
+
+        .journal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .journal-item {
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            position: relative;
+        }
+
+        .journal-name {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #f3f4f6;
+            margin-bottom: 4px;
+        }
+
+        .journal-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class=container>
+    <header>
+        <h1>Stellar Architect Pro</h1>
+    </header>
+
+    <div class=card>
+        <h2>Dynamic Calculator</h2>
+        
+        <div class=form-group>
+            <label for=starName>Star Name</label>
+            <input type=text id=starName placeholder="e.g., Betelgeuse">
+        </div>
+
+        <div class=row>
+            <div class=form-group>
+                <label for=spectralType>Spectral Type</label>
+                <select id=spectralType>
+                    <option value=O>O</option>
+                    <option value=B>B</option>
+                    <option value=A>A</option>
+                    <option value=F>F</option>
+                    <option value=G selected>G</option>
+                    <option value=K>K</option>
+                    <option value=M>M</option>
+                    <option value=C>C</option>
+                    <option value=SC>SC</option>
+                    <option value=S>S</option>
+                    <option value=MS>MS</option>
+                    <option value=N>N</option>
+                    <option value=R>R</option>
+                    <option value=L>L</option>
+                    <option value=T>T</option>
+                    <option value=Y>Y</option>
+                    <option value=WD>WD (White Dwarf)</option>
+                    <option value=WR>WR (Wolf-Rayet)</option>
+                    <option value=Q>Q (Pulsar)</option>
+                </select>
+            </div>
+
+            <div class=form-group id=subtypeContainer>
+                <label for=subtype>Subtype</label>
+                <select id=subtype>
+                    <option value=none>None / Overall Mean</option>
+                    <option value=0>0</option>
+                    <option value=1>1</option>
+                    <option value=2 selected>2</option>
+                    <option value=3>3</option>
+                    <option value=4>4</option>
+                    <option value=5>5</option>
+                    <option value=6>6</option>
+                    <option value=7>7</option>
+                    <option value=8>8</option>
+                    <option value=9>9</option>
+                </select>
+            </div>
+        </div>
+
+        <div class=form-group>
+            <label for=luminosity>Luminosity (L_sun)</label>
+            <input type=number id=luminosity step=any placeholder="Enter value if known...">
+        </div>
+
+        <div class=row>
+            <div class=form-group style="flex: 2;">
+                <label for=radiusInput>Radius</label>
+                <input type=number id=radiusInput step=any placeholder="Enter value if known...">
+            </div>
+            <div class=form-group style="flex: 1.5;">
+                <label for=unitInput>Radius Unit</label>
+                <select id=unitInput>
+                    <option value=sun>R_sun</option>
+                    <option value=jupiter>R_J</option>
+                    <option value=earth>R_E</option>
+                    <option value=km>km</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-calc" onclick="forceCalculation()">Calculate Missing Field</button>
+        <button class="btn-journal" onclick="logToJournal()">Save to Journal</button>
+    </div>
+
+    <div class=card>
+        <h2>Stellar Journal</h2>
+        <div class=journal-list id=journalList></div>
+    </div>
+</div>
+
+<script>
+    const stellarDatabase = {
+        O: { mean: 37500, 0: 45000, 1: 43200, 2: 41500, 3: 39800, 4: 38000, 5: 36500, 6: 35000, 7: 33500, 8: 32000, 9: 30500 },
+        B: { mean: 17200, 0: 30000, 1: 25400, 2: 22000, 3: 18800, 4: 17000, 5: 15400, 6: 14000, 7: 13000, 8: 11900, 9: 10500 },
+        A: { mean: 8260,  0: 9500,  1: 9200,  2: 8970,  3: 8600,  4: 8440,  5: 8200,  6: 7900,  7: 7750,  8: 7550,  9: 7400 },
+        F: { mean: 6480,  0: 7200,  1: 7050,  2: 6890,  3: 6740,  4: 6600,  5: 6440,  6: 6320,  7: 6200,  8: 6110,  9: 6000 },
+        G: { mean: 5540,  0: 5920,  1: 5840,  2: 5772,  3: 5670,  4: 5590,  5: 5490,  6: 5420,  7: 5350,  8: 5280,  9: 5200 },
+        K: { mean: 4420,  0: 5120,  1: 4940,  2: 4800,  3: 4670,  4: 4530,  5: 4410,  6: 4260,  7: 4120,  8: 3990,  9: 3870 },
+        M: { mean: 3280,  0: 3800,  1: 3720,  2: 3620,  3: 3510,  4: 3420,  5: 3340,  6: 3220,  7: 3120,  8: 3000,  9: 2400 },
+        C: { mean: 2750,  0: 3350,  1: 3210,  2: 3080,  3: 2950,  4: 2810,  5: 2680,  6: 2550,  7: 2410,  8: 2280,  9: 2150 },
+        SC:{ mean: 2820,  0: 3150,  1: 3080,  2: 3010,  3: 2940,  4: 2870,  5: 2800,  6: 2730,  7: 2660,  8: 2590,  9: 2500 },
+        S: { mean: 2880,  0: 3450,  1: 3320,  2: 3190,  3: 3060,  4: 2940,  5: 2810,  6: 2680,  7: 2550,  8: 2420,  9: 2300 },
+        MS:{ mean: 3050,  0: 3600,  1: 3480,  2: 3360,  3: 3230,  4: 3110,  5: 2990,  6: 2870,  7: 2740,  8: 2620,  9: 2500 },
+        N: { mean: 2850,  0: 3100,  1: 3040,  2: 2990,  3: 2930,  4: 2880,  5: 2820,  6: 2770,  7: 2710,  8: 2660,  9: 2600 },
+        R: { mean: 4400,  0: 5200,  1: 5020,  2: 4840,  3: 4670,  4: 4490,  5: 4310,  6: 4130,  7: 3960,  8: 3780,  9: 3600 },
+        L: { mean: 1750,  0: 2200,  1: 2100,  2: 2000,  3: 1900,  4: 1800,  5: 1700,  6: 1600,  7: 1500,  8: 1400,  9: 1300 },
+        T: { mean: 1000,  0: 1300,  1: 1230,  2: 1170,  3: 1100,  4: 1040,  5: 970,  6: 900,  7: 840,  8: 770,  9: 700 },
+        Y: { mean: 475,   0: 700,   1: 650,   2: 600,   3: 550,   4: 500,   5: 450,   6: 400,   7: 350,   8: 300,   9: 250 },
+        WD:{ mean: 55000, 0: 150000,1: 120000,2: 85000,3: 60000,4: 45000,5: 30000,6: 20000,7: 12000,8: 7500, 9: 4000 },
+        WR:{ mean: 112000,0: 200000,1: 180000,2: 160000,3: 140000,4: 122000,5: 105000,6: 90000,7: 75000,8: 50000,9: 25000 },
+        Q: { mean: 1000000,0: 1000000,1: 1000000,2: 1000000,3: 1000000,4: 1000000,5: 1000000,6: 1000000,7: 1000000,8: 1000000,9: 1000000 }
+    };
+
+    const R_sun_in_km = 695700;
+    const R_jupiter_in_km = 71492;
+    const R_earth_in_km = 6378.1;
+    const T_sun = 5772; 
+
+    let journal = JSON.parse(localStorage.getItem('stellar_journal')) || [];
+
+    function forceCalculation() {
+        // Direct extraction from the document fields
+        const type = document.getElementById('spectralType').value;
+        const sub = document.getElementById('subtype').value;
+        const lumInput = document.getElementById('luminosity').value;
+        const radInput = document.getElementById('radiusInput').value;
+        const unit = document.getElementById('unitInput').value;
+
+        // Extract Temperature directly
+        let T = stellarDatabase[type].mean;
+        if (type !== 'Q' && sub !== 'none') {
+            T = stellarDatabase[type][parseInt(sub)];
+        }
+
+        const L = parseFloat(lumInput);
+        const R_raw = parseFloat(radInput);
+
+        // Brute force decision sequence
+        if (!isNaN(L) && L > 0) {
+            // If you entered a Luminosity, calculate the Radius immediately
+            const solarR = Math.sqrt(L) * Math.pow((T_sun / T), 2);
+            
+            // Apply units manually
+            let out = solarR;
+            if (unit === 'jupiter') out = (solarR * R_sun_in_km) / R_jupiter_in_km;
+            if (unit === 'earth') out = (solarR * R_sun_in_km) / R_earth_in_km;
+            if (unit === 'km') out = solarR * R_sun_in_km;
+
+            document.getElementById('radiusInput').value = parseFloat(out.toFixed(6));
+        } 
+        else if (!isNaN(R_raw) && R_raw > 0) {
+            // If Luminosity is empty but Radius has a number, solve for Luminosity
+            let solarR = R_raw;
+            if (unit === 'jupiter') solarR = (R_raw * R_jupiter_in_km) / R_sun_in_km;
+            if (unit === 'earth') solarR = (R_raw * R_earth_in_km) / R_sun_in_km;
+            if (unit === 'km') solarR = R_raw / R_sun_in_km;
+
+            const calculatedL = Math.pow(solarR, 2) * Math.pow((T / T_sun), 4);
+            document.getElementById('luminosity').value = parseFloat(calculatedL.toFixed(6));
+        }
+        else {
+            // Complete baseline fallback block: if everything is empty, force a solar standard check
+            document.getElementById('luminosity').value = 1;
+            const solarR = Math.sqrt(1) * Math.pow((T_sun / T), 2);
+            document.getElementById('radiusInput').value = parseFloat(solarR.toFixed(6));
+        }
+    }
+
+    function logToJournal() {
+        const type = document.getElementById('spectralType').value;
+        const sub = document.getElementById('subtype').value;
+        const radInput = document.getElementById('radiusInput').value;
+        const unit = document.getElementById('unitInput').value;
+        const rawName = document.getElementById('starName').value.trim();
+        
+        const name = rawName === "" ? "Unnamed Star" : rawName;
+        const dType = (type === 'Q' || sub === 'none') ? type : `${type}${sub}`;
+        const rVal = parseFloat(radInput);
+        
+        if (isNaN(rVal) || rVal <= 0) return;
+
+        journal.unshift({
+            id: Date.now(),
+            name: name,
+            spectralType: dType,
+            radius: `${rVal.toLocaleString(undefined, {maximumFractionDigits:4})} ${unit}`
+        });
+
+        localStorage.setItem('stellar_journal', JSON.stringify(journal));
+        document.getElementById('starName').value = "";
+        renderJournal();
+    }
+
+    function deleteEntry(id) {
+        journal = journal.filter(item => item.id !== id);
+        localStorage.setItem('stellar_journal', JSON.stringify(journal));
+        renderJournal();
+    }
+
+    function renderJournal() {
+        const list = document.getElementById('journalList');
+        list.innerHTML = "";
+        if (journal.length === 0) {
+            list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.9rem; padding: 20px 0;">Journal is empty</div>`;
+            return;
+        }
+        journal.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'journal-item';
+            div.innerHTML = `
+                <div class="journal-name">${item.name}</div>
+                <div class="journal-meta">Type: ${item.spectralType} | Radius: ${item.radius}</div>
+                <button class="delete-btn" onclick="deleteEntry(${item.id})">Delete</button>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    // Direct system boot load config parameters
+    renderJournal();
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang=en>
+<head>
+    <meta charset=UTF-8>
+    <meta name=viewport content="width=device-width, initial-scale=1.0">
+    <title>Stellar Architect Pro</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161f32;
+            --accent-color: #3b82f6;
+            --calc-btn-color: #10b981;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #2d3748;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            color: var(--accent-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-calc {
+            background: var(--calc-btn-color);
+        }
+
+        .btn-calc:active {
+            background: #059669;
+        }
+
+        .btn-journal {
+            background: var(--accent-color);
+        }
+
+        .btn-journal:active {
+            background: #2563eb;
+        }
+
+        .journal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .journal-item {
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            position: relative;
+        }
+
+        .journal-name {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #f3f4f6;
+            margin-bottom: 4px;
+        }
+
+        .journal-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: auto;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class=container>
+    <header>
+        <h1>Stellar Architect Pro</h1>
+    </header>
+
+    <div class=card>
+        <h2>Dynamic Calculator</h2>
+        
+        <div class=form-group>
+            <label for=starName>Star Name</label>
+            <input type=text id=starName placeholder="e.g., Betelgeuse">
+        </div>
+
+        <div class=row>
+            <div class=form-group>
+                <label for=spectralType>Spectral Type</label>
+                <select id=spectralType>
+                    <option value=O>O</option>
+                    <option value=B>B</option>
+                    <option value=A>A</option>
+                    <option value=F>F</option>
+                    <option value=G selected>G</option>
+                    <option value=K>K</option>
+                    <option value=M>M</option>
+                    <option value=C>C</option>
+                    <option value=SC>SC</option>
+                    <option value=S>S</option>
+                    <option value=MS>MS</option>
+                    <option value=N>N</option>
+                    <option value=R>R</option>
+                    <option value=L>L</option>
+                    <option value=T>T</option>
+                    <option value=Y>Y</option>
+                    <option value=WD>WD (White Dwarf)</option>
+                    <option value=WR>WR (Wolf-Rayet)</option>
+                    <option value=Q>Q (Pulsar)</option>
+                </select>
+            </div>
+
+            <div class=form-group id=subtypeContainer>
+                <label for=subtype>Subtype</label>
+                <select id=subtype>
+                    <option value=none>None / Overall Mean</option>
+                    <option value=0>0</option>
+                    <option value=1>1</option>
+                    <option value=2 selected>2</option>
+                    <option value=3>3</option>
+                    <option value=4>4</option>
+                    <option value=5>5</option>
+                    <option value=6>6</option>
+                    <option value=7>7</option>
+                    <option value=8>8</option>
+                    <option value=9>9</option>
+                </select>
+            </div>
+        </div>
+
+        <div class=form-group>
+            <label for=luminosity>Luminosity (L_sun)</label>
+            <input type=number id=luminosity step=any placeholder="Enter value if known...">
+        </div>
+
+        <div class=row>
+            <div class=form-group style="flex: 2;">
+                <label for=radiusInput>Radius</label>
+                <input type=number id=radiusInput step=any placeholder="Enter value if known...">
+            </div>
+            <div class=form-group style="flex: 1.5;">
+                <label for=unitInput>Radius Unit</label>
+                <select id=unitInput>
+                    <option value=sun>R_sun</option>
+                    <option value=jupiter>R_J</option>
+                    <option value=earth>R_E</option>
+                    <option value=km>km</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-calc" onclick="forceCalculation()">Calculate Missing Field</button>
+        <button class="btn-journal" onclick="logToJournal()">Save to Journal</button>
+    </div>
+
+    <div class=card>
+        <h2>Stellar Journal</h2>
+        <div class=journal-list id=journalList></div>
+    </div>
+</div>
+
+<script>
+    const stellarDatabase = {
+        O: { mean: 37500, 0: 45000, 1: 43200, 2: 41500, 3: 39800, 4: 38000, 5: 36500, 6: 35000, 7: 33500, 8: 32000, 9: 30500 },
+        B: { mean: 17200, 0: 30000, 1: 25400, 2: 22000, 3: 18800, 4: 17000, 5: 15400, 6: 14000, 7: 13000, 8: 11900, 9: 10500 },
+        A: { mean: 8260,  0: 9500,  1: 9200,  2: 8970,  3: 8600,  4: 8440,  5: 8200,  6: 7900,  7: 7750,  8: 7550,  9: 7400 },
+        F: { mean: 6480,  0: 7200,  1: 7050,  2: 6890,  3: 6740,  4: 6600,  5: 6440,  6: 6320,  7: 6200,  8: 6110,  9: 6000 },
+        G: { mean: 5540,  0: 5920,  1: 5840,  2: 5772,  3: 5670,  4: 5590,  5: 5490,  6: 5420,  7: 5350,  8: 5280,  9: 5200 },
+        K: { mean: 4420,  0: 5120,  1: 4940,  2: 4800,  3: 4670,  4: 4530,  5: 4410,  6: 4260,  7: 4120,  8: 3990,  9: 3870 },
+        M: { mean: 3280,  0: 3800,  1: 3720,  2: 3620,  3: 3510,  4: 3420,  5: 3340,  6: 3220,  7: 3120,  8: 3000,  9: 2400 },
+        C: { mean: 2750,  0: 3350,  1: 3210,  2: 3080,  3: 2950,  4: 2810,  5: 2680,  6: 2550,  7: 2410,  8: 2280,  9: 2150 },
+        SC:{ mean: 2820,  0: 3150,  1: 3080,  2: 3010,  3: 2940,  4: 2870,  5: 2800,  6: 2730,  7: 2660,  8: 2590,  9: 2500 },
+        S: { mean: 2880,  0: 3450,  1: 3320,  2: 3190,  3: 3060,  4: 2940,  5: 2810,  6: 2680,  7: 2550,  8: 2420,  9: 2300 },
+        MS:{ mean: 3050,  0: 3600,  1: 3480,  2: 3360,  3: 3230,  4: 3110,  5: 2990,  6: 2870,  7: 2740,  8: 2620,  9: 2500 },
+        N: { mean: 2850,  0: 3100,  1: 3040,  2: 2990,  3: 2930,  4: 2880,  5: 2820,  6: 2770,  7: 2710,  8: 2660,  9: 2600 },
+        R: { mean: 4400,  0: 5200,  1: 5020,  2: 4840,  3: 4670,  4: 4490,  5: 4310,  6: 4130,  7: 3960,  8: 3780,  9: 3600 },
+        L: { mean: 1750,  0: 2200,  1: 2100,  2: 2000,  3: 1900,  4: 1800,  5: 1700,  6: 1600,  7: 1500,  8: 1400,  9: 1300 },
+        T: { mean: 1000,  0: 1300,  1: 1230,  2: 1170,  3: 1100,  4: 1040,  5: 970,  6: 900,  7: 840,  8: 770,  9: 700 },
+        Y: { mean: 475,   0: 700,   1: 650,   2: 600,   3: 550,   4: 500,   5: 450,   6: 400,   7: 350,   8: 300,   9: 250 },
+        WD:{ mean: 55000, 0: 150000,1: 120000,2: 85000,3: 60000,4: 45000,5: 30000,6: 20000,7: 12000,8: 7500, 9: 4000 },
+        WR:{ mean: 112000,0: 200000,1: 180000,2: 160000,3: 140000,4: 122000,5: 105000,6: 90000,7: 75000,8: 50000,9: 25000 },
+        Q: { mean: 1000000,0: 1000000,1: 1000000,2: 1000000,3: 1000000,4: 1000000,5: 1000000,6: 1000000,7: 1000000,8: 1000000,9: 1000000 }
+    };
+
+    const R_sun_in_km = 695700;
+    const R_jupiter_in_km = 71492;
+    const R_earth_in_km = 6378.1;
+    const T_sun = 5772; 
+
+    let journal = JSON.parse(localStorage.getItem('stellar_journal')) || [];
+
+    function forceCalculation() {
+        // Direct extraction from the document fields
+        const type = document.getElementById('spectralType').value;
+        const sub = document.getElementById('subtype').value;
+        const lumInput = document.getElementById('luminosity').value;
+        const radInput = document.getElementById('radiusInput').value;
+        const unit = document.getElementById('unitInput').value;
+
+        // Extract Temperature directly
+        let T = stellarDatabase[type].mean;
+        if (type !== 'Q' && sub !== 'none') {
+            T = stellarDatabase[type][parseInt(sub)];
+        }
+
+        const L = parseFloat(lumInput);
+        const R_raw = parseFloat(radInput);
+
+        // Brute force decision sequence
+        if (!isNaN(L) && L > 0) {
+            // If you entered a Luminosity, calculate the Radius immediately
+            const solarR = Math.sqrt(L) * Math.pow((T_sun / T), 2);
+            
+            // Apply units manually
+            let out = solarR;
+            if (unit === 'jupiter') out = (solarR * R_sun_in_km) / R_jupiter_in_km;
+            if (unit === 'earth') out = (solarR * R_sun_in_km) / R_earth_in_km;
+            if (unit === 'km') out = solarR * R_sun_in_km;
+
+            document.getElementById('radiusInput').value = parseFloat(out.toFixed(6));
+        } 
+        else if (!isNaN(R_raw) && R_raw > 0) {
+            // If Luminosity is empty but Radius has a number, solve for Luminosity
+            let solarR = R_raw;
+            if (unit === 'jupiter') solarR = (R_raw * R_jupiter_in_km) / R_sun_in_km;
+            if (unit === 'earth') solarR = (R_raw * R_earth_in_km) / R_sun_in_km;
+            if (unit === 'km') solarR = R_raw / R_sun_in_km;
+
+            const calculatedL = Math.pow(solarR, 2) * Math.pow((T / T_sun), 4);
+            document.getElementById('luminosity').value = parseFloat(calculatedL.toFixed(6));
+        }
+        else {
+            // Complete baseline fallback block: if everything is empty, force a solar standard check
+            document.getElementById('luminosity').value = 1;
+            const solarR = Math.sqrt(1) * Math.pow((T_sun / T), 2);
+            document.getElementById('radiusInput').value = parseFloat(solarR.toFixed(6));
+        }
+    }
+
+    function logToJournal() {
+        const type = document.getElementById('spectralType').value;
+        const sub = document.getElementById('subtype').value;
+        const radInput = document.getElementById('radiusInput').value;
+        const unit = document.getElementById('unitInput').value;
+        const rawName = document.getElementById('starName').value.trim();
+        
+        const name = rawName === "" ? "Unnamed Star" : rawName;
+        const dType = (type === 'Q' || sub === 'none') ? type : `${type}${sub}`;
+        const rVal = parseFloat(radInput);
+        
+        if (isNaN(rVal) || rVal <= 0) return;
+
+        journal.unshift({
+            id: Date.now(),
+            name: name,
+            spectralType: dType,
+            radius: `${rVal.toLocaleString(undefined, {maximumFractionDigits:4})} ${unit}`
+        });
+
+        localStorage.setItem('stellar_journal', JSON.stringify(journal));
+        document.getElementById('starName').value = "";
+        renderJournal();
+    }
+
+    function deleteEntry(id) {
+        journal = journal.filter(item => item.id !== id);
+        localStorage.setItem('stellar_journal', JSON.stringify(journal));
+        renderJournal();
+    }
+
+    function renderJournal() {
+        const list = document.getElementById('journalList');
+        list.innerHTML = "";
+        if (journal.length === 0) {
+            list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.9rem; padding: 20px 0;">Journal is empty</div>`;
+            return;
+        }
+        journal.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'journal-item';
+            div.innerHTML = `
+                <div class="journal-name">${item.name}</div>
+                <div class="journal-meta">Type: ${item.spectralType} | Radius: ${item.radius}</div>
+                <button class="delete-btn" onclick="deleteEntry(${item.id})">Delete</button>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    // Direct system boot load config parameters
+    renderJournal();
+</script>
+
+</body>
+</html>
